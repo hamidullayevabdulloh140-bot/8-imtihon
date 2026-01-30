@@ -19,7 +19,6 @@ class EventSerializer(serializers.ModelSerializer):
         read_only_fields = ['owner', 'created_at', 'updated_at']
     
     def create(self, validated_data):
-        # Owner ni request.user dan olamiz
         user = self.context['request'].user
         if not user.is_verified:
             raise serializers.ValidationError("User must be verified to create events")

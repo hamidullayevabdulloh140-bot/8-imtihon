@@ -11,7 +11,6 @@ class EventListCreateView(generics.ListCreateAPIView):
     
     def get_queryset(self):
         queryset = super().get_queryset()
-        # Filtrlash
         category = self.request.query_params.get('category')
         if category:
             queryset = queryset.filter(category_id=category)
